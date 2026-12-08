@@ -13,7 +13,7 @@ create table if not exists public.team_documents (
   folder_id uuid not null references public.document_folders(id) on delete restrict,
   file_name text not null check (char_length(file_name) between 1 and 255),
   object_path text not null unique,
-  file_size bigint not null check (file_size between 1 and 20971520),
+  file_size bigint not null check (file_size > 0),
   uploaded_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   constraint team_documents_storage_path_check check (object_path ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
@@ -76,9 +76,8 @@ create policy "admins delete team documents" on public.team_documents
   for delete to authenticated using ((select public.is_admin()));
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('team-documents', 'team-documents', false, 20971520, array['application/octet-stream'])
-on conflict (id) do update set public = false, file_size_limit = 20971520,
-  allowed_mime_types = array['application/octet-stream'];
+values ('team-documents', 'team-documents', false, null, null)
+on conflict (id) do update set public = false, file_size_limit = null, allowed_mime_types = null;
 
 drop policy if exists "active members upload team document objects" on storage.objects;
 drop policy if exists "active members read visible team document objects" on storage.objects;
