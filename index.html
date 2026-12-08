@@ -130,6 +130,7 @@
 </div>
 <div id="toast" class="toast hidden" role="status"></div>
 <div id="pdfPrintRoot" aria-hidden="true"></div>
+  <dialog id="documentPreviewDialog" class="document-preview-dialog" aria-labelledby="documentPreviewTitle"><header class="document-preview-header"><h2 id="documentPreviewTitle">Aperçu du document</h2><button id="documentPreviewClose" type="button" class="btn secondary" aria-label="Fermer l’aperçu">Fermer</button></header><div id="documentPreviewContent" class="document-preview-content"></div></dialog>
   <dialog id="appearanceDialog" class="app-dialog appearance-dialog"><form id="appearanceForm" class="dialog-content"><div class="dialog-icon">✦</div><h2>Personnaliser mon espace</h2><p>Choisis un thème et ta couleur. L’aperçu se met à jour immédiatement ; les choix sont enregistrés sur ton compte.</p><label for="appearanceTheme">Thème</label><select id="appearanceTheme"><option value="light">Clair</option><option value="dark">Sombre</option></select><label for="appearanceAccent">Couleur principale</label><div class="appearance-color-control"><input id="appearanceAccent" type="color" value="#2f7655" aria-label="Choisir la couleur principale"><span>Choisis n’importe quelle couleur</span><output id="appearanceAccentValue" for="appearanceAccent">#2F7655</output></div><div class="dialog-actions"><button type="button" class="btn secondary" id="cancelAppearance">Annuler</button><button class="btn" type="submit">Enregistrer</button></div></form></dialog>
   <dialog id="appDialog" class="app-dialog" aria-labelledby="dialogTitle"></dialog>
 <dialog id="taskDialog" class="task-dialog" aria-labelledby="taskDialogTitle"></dialog>
@@ -137,6 +138,6 @@
 <dialog id="memberHistoryDialog" class="app-dialog member-history-dialog" aria-labelledby="memberHistoryTitle"></dialog>
 <dialog id="passwordRecoveryDialog" class="app-dialog member-dialog" aria-labelledby="passwordRecoveryTitle"></dialog>
 
-<script src="./app.js?v=20261208-46" defer></script>
+<script src="./app.js?v=20261208-47" defer></script>
 </body>
 </html>
