@@ -90,7 +90,7 @@ create policy "active members upload team document objects" on storage.objects
     and (storage.foldername(name))[2] = (select auth.uid())::text
     and exists (
       select 1 from public.document_folders f
-      where f.id::text = (storage.foldername(name))[1]
+      where f.id::text = (storage.foldername(storage.objects.name))[1]
         and (not f.is_private or (select public.is_admin()))
     )
   );
